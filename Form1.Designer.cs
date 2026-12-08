@@ -1,5 +1,5 @@
-
-namespace TaskManager_Example
+﻿
+namespace TaskManager_new
 {
     partial class Form1
     {
@@ -12,291 +12,348 @@ namespace TaskManager_Example
             base.Dispose(disposing);
         }
 
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.textBoxName = new System.Windows.Forms.TextBox();
-            this.numericPriority = new System.Windows.Forms.NumericUpDown();
-            this.buttonAdd = new System.Windows.Forms.Button();
-            this.comboBoxFilter = new System.Windows.Forms.ComboBox();
-            this.listBoxTasks = new System.Windows.Forms.ListBox();
-            this.labelName = new System.Windows.Forms.Label();
-            this.labelPriority = new System.Windows.Forms.Label();
-            this.labelFilter = new System.Windows.Forms.Label();
-            this.btn_Done = new System.Windows.Forms.Button();
-            this.btn_Delete = new System.Windows.Forms.Button();
-            this.LB_Log = new System.Windows.Forms.ListBox();
-            this.lbl_Stats = new System.Windows.Forms.Label();
-            this.lbl_Status = new System.Windows.Forms.Label();
-            this.chbx_Notifycation = new System.Windows.Forms.CheckBox();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-
-            // Новые элементы для демонстрации паттернов Лекций 3–5
-            this.labelTaskType = new System.Windows.Forms.Label();
-            this.comboBoxTaskType = new System.Windows.Forms.ComboBox();
-            this.labelSort = new System.Windows.Forms.Label();
-            this.comboBoxSort = new System.Windows.Forms.ComboBox();
-            this.labelTheme = new System.Windows.Forms.Label();
-            this.comboBoxTheme = new System.Windows.Forms.ComboBox();
-            this.chbx_AdminMode = new System.Windows.Forms.CheckBox();
-            this.labelReport = new System.Windows.Forms.Label();
-            this.comboBoxReportFormat = new System.Windows.Forms.ComboBox();
-            this.comboBoxReportDevice = new System.Windows.Forms.ComboBox();
-            this.btn_Report = new System.Windows.Forms.Button();
-
-            ((System.ComponentModel.ISupportInitialize)(this.numericPriority)).BeginInit();
-            this.SuspendLayout();
-
+            components = new System.ComponentModel.Container();
+            textBoxName = new System.Windows.Forms.TextBox();
+            numericPriority = new System.Windows.Forms.NumericUpDown();
+            buttonAdd = new System.Windows.Forms.Button();
+            comboBoxFilter = new System.Windows.Forms.ComboBox();
+            listBoxTasks = new System.Windows.Forms.ListBox();
+            labelName = new System.Windows.Forms.Label();
+            labelPriority = new System.Windows.Forms.Label();
+            labelFilter = new System.Windows.Forms.Label();
+            btn_Done = new System.Windows.Forms.Button();
+            btn_Delete = new System.Windows.Forms.Button();
+            LB_Log = new System.Windows.Forms.ListBox();
+            lbl_Stats = new System.Windows.Forms.Label();
+            lbl_Status = new System.Windows.Forms.Label();
+            chbx_Notifycation = new System.Windows.Forms.CheckBox();
+            contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(components);
+            labelTaskType = new System.Windows.Forms.Label();
+            comboBoxTaskType = new System.Windows.Forms.ComboBox();
+            labelSort = new System.Windows.Forms.Label();
+            comboBoxSort = new System.Windows.Forms.ComboBox();
+            labelTheme = new System.Windows.Forms.Label();
+            comboBoxTheme = new System.Windows.Forms.ComboBox();
+            chbx_AdminMode = new System.Windows.Forms.CheckBox();
+            labelReport = new System.Windows.Forms.Label();
+            comboBoxReportFormat = new System.Windows.Forms.ComboBox();
+            comboBoxReportDevice = new System.Windows.Forms.ComboBox();
+            btn_Report = new System.Windows.Forms.Button();
+            checkBoxHasDeadline = new System.Windows.Forms.CheckBox();
+            dateTimePickerDeadline = new System.Windows.Forms.DateTimePicker();
+            ((System.ComponentModel.ISupportInitialize)numericPriority).BeginInit();
+            SuspendLayout();
+            // 
             // textBoxName
-            this.textBoxName.Location = new System.Drawing.Point(168, 21);
-            this.textBoxName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBoxName.Name = "textBoxName";
-            this.textBoxName.Size = new System.Drawing.Size(247, 26);
-            this.textBoxName.TabIndex = 1;
-
+            // 
+            textBoxName.Location = new System.Drawing.Point(149, 21);
+            textBoxName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            textBoxName.Name = "textBoxName";
+            textBoxName.Size = new System.Drawing.Size(220, 27);
+            textBoxName.TabIndex = 1;
+            // 
             // numericPriority
-            this.numericPriority.Location = new System.Drawing.Point(168, 62);
-            this.numericPriority.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.numericPriority.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
-            this.numericPriority.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            this.numericPriority.Name = "numericPriority";
-            this.numericPriority.Size = new System.Drawing.Size(78, 26);
-            this.numericPriority.TabIndex = 3;
-            this.numericPriority.Value = new decimal(new int[] { 3, 0, 0, 0 });
-
+            // 
+            numericPriority.Location = new System.Drawing.Point(149, 62);
+            numericPriority.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            numericPriority.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
+            numericPriority.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericPriority.Name = "numericPriority";
+            numericPriority.Size = new System.Drawing.Size(69, 27);
+            numericPriority.TabIndex = 3;
+            numericPriority.Value = new decimal(new int[] { 3, 0, 0, 0 });
+            // 
             // buttonAdd
-            this.buttonAdd.Location = new System.Drawing.Point(270, 59);
-            this.buttonAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.buttonAdd.Name = "buttonAdd";
-            this.buttonAdd.Size = new System.Drawing.Size(147, 38);
-            this.buttonAdd.TabIndex = 4;
-            this.buttonAdd.Text = "Добавить";
-            this.buttonAdd.UseVisualStyleBackColor = true;
-            this.buttonAdd.Click += new System.EventHandler(this.buttonAdd_Click);
-
+            // 
+            buttonAdd.Location = new System.Drawing.Point(240, 59);
+            buttonAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new System.Drawing.Size(131, 38);
+            buttonAdd.TabIndex = 4;
+            buttonAdd.Text = "Добавить";
+            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += buttonAdd_Click;
+            // 
             // comboBoxFilter
-            this.comboBoxFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFilter.Location = new System.Drawing.Point(168, 109);
-            this.comboBoxFilter.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.comboBoxFilter.Name = "comboBoxFilter";
-            this.comboBoxFilter.Size = new System.Drawing.Size(247, 28);
-            this.comboBoxFilter.TabIndex = 6;
-            this.comboBoxFilter.SelectedIndexChanged += new System.EventHandler(this.comboBoxFilter_SelectedIndexChanged);
-
+            // 
+            comboBoxFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxFilter.Location = new System.Drawing.Point(149, 109);
+            comboBoxFilter.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            comboBoxFilter.Name = "comboBoxFilter";
+            comboBoxFilter.Size = new System.Drawing.Size(220, 28);
+            comboBoxFilter.TabIndex = 6;
+            comboBoxFilter.SelectedIndexChanged += comboBoxFilter_SelectedIndexChanged;
+            // 
             // listBoxTasks
-            this.listBoxTasks.FormattingEnabled = true;
-            this.listBoxTasks.ItemHeight = 20;
-            this.listBoxTasks.Location = new System.Drawing.Point(17, 151);
-            this.listBoxTasks.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.listBoxTasks.Name = "listBoxTasks";
-            this.listBoxTasks.Size = new System.Drawing.Size(517, 344);
-            this.listBoxTasks.TabIndex = 7;
-
+            // 
+            listBoxTasks.FormattingEnabled = true;
+            listBoxTasks.Location = new System.Drawing.Point(15, 151);
+            listBoxTasks.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            listBoxTasks.Name = "listBoxTasks";
+            listBoxTasks.Size = new System.Drawing.Size(517, 344);
+            listBoxTasks.TabIndex = 7;
+            // 
             // labelName
-            this.labelName.AutoSize = true;
-            this.labelName.Location = new System.Drawing.Point(17, 25);
-            this.labelName.Name = "labelName";
-            this.labelName.Size = new System.Drawing.Size(146, 20);
-            this.labelName.TabIndex = 0;
-            this.labelName.Text = "Название задачи:";
-
+            // 
+            labelName.AutoSize = true;
+            labelName.Location = new System.Drawing.Point(15, 25);
+            labelName.Name = "labelName";
+            labelName.Size = new System.Drawing.Size(132, 20);
+            labelName.TabIndex = 0;
+            labelName.Text = "Название задачи:";
+            // 
             // labelPriority
-            this.labelPriority.AutoSize = true;
-            this.labelPriority.Location = new System.Drawing.Point(17, 65);
-            this.labelPriority.Name = "labelPriority";
-            this.labelPriority.Size = new System.Drawing.Size(97, 20);
-            this.labelPriority.TabIndex = 2;
-            this.labelPriority.Text = "Приоритет:";
-
+            // 
+            labelPriority.AutoSize = true;
+            labelPriority.Location = new System.Drawing.Point(15, 65);
+            labelPriority.Name = "labelPriority";
+            labelPriority.Size = new System.Drawing.Size(88, 20);
+            labelPriority.TabIndex = 2;
+            labelPriority.Text = "Приоритет:";
+            // 
             // labelFilter
-            this.labelFilter.AutoSize = true;
-            this.labelFilter.Location = new System.Drawing.Point(17, 112);
-            this.labelFilter.Name = "labelFilter";
-            this.labelFilter.Size = new System.Drawing.Size(74, 20);
-            this.labelFilter.TabIndex = 5;
-            this.labelFilter.Text = "Фильтр:";
-
-            // labelTaskType (Factory Method / Builder)
-            this.labelTaskType.AutoSize = true;
-            this.labelTaskType.Location = new System.Drawing.Point(435, 25);
-            this.labelTaskType.Name = "labelTaskType";
-            this.labelTaskType.Text = "Тип задачи:";
-
-            // comboBoxTaskType
-            this.comboBoxTaskType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTaskType.Location = new System.Drawing.Point(541, 21);
-            this.comboBoxTaskType.Name = "comboBoxTaskType";
-            this.comboBoxTaskType.Size = new System.Drawing.Size(200, 28);
-            this.comboBoxTaskType.TabIndex = 14;
-
-            // labelSort (Strategy)
-            this.labelSort.AutoSize = true;
-            this.labelSort.Location = new System.Drawing.Point(435, 65);
-            this.labelSort.Name = "labelSort";
-            this.labelSort.Text = "Сортировка:";
-
-            // comboBoxSort
-            this.comboBoxSort.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxSort.Location = new System.Drawing.Point(541, 62);
-            this.comboBoxSort.Name = "comboBoxSort";
-            this.comboBoxSort.Size = new System.Drawing.Size(200, 28);
-            this.comboBoxSort.TabIndex = 15;
-            this.comboBoxSort.SelectedIndexChanged += new System.EventHandler(this.comboBoxSort_SelectedIndexChanged);
-
-            // labelTheme (Abstract Factory)
-            this.labelTheme.AutoSize = true;
-            this.labelTheme.Location = new System.Drawing.Point(765, 25);
-            this.labelTheme.Name = "labelTheme";
-            this.labelTheme.Text = "Тема UI:";
-
-            // comboBoxTheme
-            this.comboBoxTheme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTheme.Location = new System.Drawing.Point(845, 21);
-            this.comboBoxTheme.Name = "comboBoxTheme";
-            this.comboBoxTheme.Size = new System.Drawing.Size(160, 28);
-            this.comboBoxTheme.TabIndex = 16;
-            this.comboBoxTheme.SelectedIndexChanged += new System.EventHandler(this.comboBoxTheme_SelectedIndexChanged);
-
-            // chbx_AdminMode (Singleton + Proxy)
-            this.chbx_AdminMode.AutoSize = true;
-            this.chbx_AdminMode.Checked = true;
-            this.chbx_AdminMode.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chbx_AdminMode.Location = new System.Drawing.Point(765, 64);
-            this.chbx_AdminMode.Name = "chbx_AdminMode";
-            this.chbx_AdminMode.Size = new System.Drawing.Size(270, 24);
-            this.chbx_AdminMode.TabIndex = 17;
-            this.chbx_AdminMode.Text = "Режим админа (Proxy: удаление)";
-            this.chbx_AdminMode.UseVisualStyleBackColor = true;
-            this.chbx_AdminMode.CheckedChanged += new System.EventHandler(this.chbx_AdminMode_CheckedChanged);
-
+            // 
+            labelFilter.AutoSize = true;
+            labelFilter.Location = new System.Drawing.Point(15, 112);
+            labelFilter.Name = "labelFilter";
+            labelFilter.Size = new System.Drawing.Size(63, 20);
+            labelFilter.TabIndex = 5;
+            labelFilter.Text = "Фильтр:";
+            // 
             // btn_Done
-            this.btn_Done.Location = new System.Drawing.Point(20, 521);
-            this.btn_Done.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btn_Done.Name = "btn_Done";
-            this.btn_Done.Size = new System.Drawing.Size(122, 29);
-            this.btn_Done.TabIndex = 8;
-            this.btn_Done.Text = "Выполнить";
-            this.btn_Done.UseVisualStyleBackColor = true;
-            this.btn_Done.Click += new System.EventHandler(this.btn_Done_Click);
-
+            // 
+            btn_Done.Location = new System.Drawing.Point(18, 521);
+            btn_Done.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            btn_Done.Name = "btn_Done";
+            btn_Done.Size = new System.Drawing.Size(108, 29);
+            btn_Done.TabIndex = 8;
+            btn_Done.Text = "Выполнить";
+            btn_Done.UseVisualStyleBackColor = true;
+            btn_Done.Click += btn_Done_Click;
+            // 
             // btn_Delete
-            this.btn_Delete.Location = new System.Drawing.Point(161, 521);
-            this.btn_Delete.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btn_Delete.Name = "btn_Delete";
-            this.btn_Delete.Size = new System.Drawing.Size(102, 29);
-            this.btn_Delete.TabIndex = 9;
-            this.btn_Delete.Text = "Удалить";
-            this.btn_Delete.UseVisualStyleBackColor = true;
-            this.btn_Delete.Click += new System.EventHandler(this.btn_Delete_Click);
-
+            // 
+            btn_Delete.Location = new System.Drawing.Point(143, 521);
+            btn_Delete.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            btn_Delete.Name = "btn_Delete";
+            btn_Delete.Size = new System.Drawing.Size(91, 29);
+            btn_Delete.TabIndex = 9;
+            btn_Delete.Text = "Удалить";
+            btn_Delete.UseVisualStyleBackColor = true;
+            btn_Delete.Click += btn_Delete_Click;
+            // 
             // LB_Log
-            this.LB_Log.FormattingEnabled = true;
-            this.LB_Log.ItemHeight = 20;
-            this.LB_Log.Location = new System.Drawing.Point(541, 151);
-            this.LB_Log.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.LB_Log.Name = "LB_Log";
-            this.LB_Log.Size = new System.Drawing.Size(560, 344);
-            this.LB_Log.TabIndex = 10;
-
-            // labelReport (Bridge)
-            this.labelReport.AutoSize = true;
-            this.labelReport.Location = new System.Drawing.Point(541, 525);
-            this.labelReport.Name = "labelReport";
-            this.labelReport.Text = "Отчёт (Bridge):";
-
-            // comboBoxReportFormat
-            this.comboBoxReportFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxReportFormat.Location = new System.Drawing.Point(665, 521);
-            this.comboBoxReportFormat.Name = "comboBoxReportFormat";
-            this.comboBoxReportFormat.Size = new System.Drawing.Size(145, 28);
-            this.comboBoxReportFormat.TabIndex = 18;
-
-            // comboBoxReportDevice
-            this.comboBoxReportDevice.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxReportDevice.Location = new System.Drawing.Point(820, 521);
-            this.comboBoxReportDevice.Name = "comboBoxReportDevice";
-            this.comboBoxReportDevice.Size = new System.Drawing.Size(140, 28);
-            this.comboBoxReportDevice.TabIndex = 19;
-
-            // btn_Report
-            this.btn_Report.Location = new System.Drawing.Point(970, 520);
-            this.btn_Report.Name = "btn_Report";
-            this.btn_Report.Size = new System.Drawing.Size(131, 30);
-            this.btn_Report.TabIndex = 20;
-            this.btn_Report.Text = "Сформировать";
-            this.btn_Report.UseVisualStyleBackColor = true;
-            this.btn_Report.Click += new System.EventHandler(this.btn_Report_Click);
-
+            // 
+            LB_Log.FormattingEnabled = true;
+            LB_Log.Location = new System.Drawing.Point(544, 151);
+            LB_Log.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            LB_Log.Name = "LB_Log";
+            LB_Log.Size = new System.Drawing.Size(498, 344);
+            LB_Log.TabIndex = 10;
+            // 
             // lbl_Stats
-            this.lbl_Stats.AutoSize = true;
-            this.lbl_Stats.Location = new System.Drawing.Point(17, 576);
-            this.lbl_Stats.Name = "lbl_Stats";
-            this.lbl_Stats.Size = new System.Drawing.Size(51, 20);
-            this.lbl_Stats.TabIndex = 11;
-            this.lbl_Stats.Text = "Статистика появится после добавления задачи";
-
+            // 
+            lbl_Stats.AutoSize = true;
+            lbl_Stats.Location = new System.Drawing.Point(15, 576);
+            lbl_Stats.Name = "lbl_Stats";
+            lbl_Stats.Size = new System.Drawing.Size(337, 20);
+            lbl_Stats.TabIndex = 11;
+            lbl_Stats.Text = "Статистика появится после добавления задачи";
+            // 
             // lbl_Status
-            this.lbl_Status.AutoSize = true;
-            this.lbl_Status.Location = new System.Drawing.Point(17, 686);
-            this.lbl_Status.Name = "lbl_Status";
-            this.lbl_Status.Size = new System.Drawing.Size(51, 20);
-            this.lbl_Status.TabIndex = 12;
-            this.lbl_Status.Text = "Готово к работе";
-
+            // 
+            lbl_Status.AutoSize = true;
+            lbl_Status.Location = new System.Drawing.Point(18, 737);
+            lbl_Status.Name = "lbl_Status";
+            lbl_Status.Size = new System.Drawing.Size(121, 20);
+            lbl_Status.TabIndex = 12;
+            lbl_Status.Text = "Готово к работе";
+            // 
             // chbx_Notifycation
-            this.chbx_Notifycation.AutoSize = true;
-            this.chbx_Notifycation.Checked = true;
-            this.chbx_Notifycation.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chbx_Notifycation.Location = new System.Drawing.Point(541, 108);
-            this.chbx_Notifycation.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.chbx_Notifycation.Name = "chbx_Notifycation";
-            this.chbx_Notifycation.Size = new System.Drawing.Size(218, 24);
-            this.chbx_Notifycation.TabIndex = 13;
-            this.chbx_Notifycation.Text = "Включить уведомления";
-            this.chbx_Notifycation.UseVisualStyleBackColor = true;
-            this.chbx_Notifycation.CheckedChanged += new System.EventHandler(this.chbx_Notifycation_CheckedChanged);
-
+            // 
+            chbx_Notifycation.AutoSize = true;
+            chbx_Notifycation.Checked = true;
+            chbx_Notifycation.CheckState = System.Windows.Forms.CheckState.Checked;
+            chbx_Notifycation.Location = new System.Drawing.Point(680, 111);
+            chbx_Notifycation.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            chbx_Notifycation.Name = "chbx_Notifycation";
+            chbx_Notifycation.Size = new System.Drawing.Size(195, 24);
+            chbx_Notifycation.TabIndex = 13;
+            chbx_Notifycation.Text = "Включить уведомления";
+            chbx_Notifycation.UseVisualStyleBackColor = true;
+            chbx_Notifycation.CheckedChanged += chbx_Notifycation_CheckedChanged;
+            // 
             // contextMenuStrip1
-            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
-
+            // 
+            contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
+            // 
+            // labelTaskType
+            // 
+            labelTaskType.AutoSize = true;
+            labelTaskType.Location = new System.Drawing.Point(387, 25);
+            labelTaskType.Name = "labelTaskType";
+            labelTaskType.Size = new System.Drawing.Size(90, 20);
+            labelTaskType.TabIndex = 24;
+            labelTaskType.Text = "Тип задачи:";
+            // 
+            // comboBoxTaskType
+            // 
+            comboBoxTaskType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTaskType.Location = new System.Drawing.Point(481, 21);
+            comboBoxTaskType.Name = "comboBoxTaskType";
+            comboBoxTaskType.Size = new System.Drawing.Size(178, 28);
+            comboBoxTaskType.TabIndex = 14;
+            // 
+            // labelSort
+            // 
+            labelSort.AutoSize = true;
+            labelSort.Location = new System.Drawing.Point(387, 65);
+            labelSort.Name = "labelSort";
+            labelSort.Size = new System.Drawing.Size(95, 20);
+            labelSort.TabIndex = 23;
+            labelSort.Text = "Сортировка:";
+            // 
+            // comboBoxSort
+            // 
+            comboBoxSort.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxSort.Location = new System.Drawing.Point(481, 62);
+            comboBoxSort.Name = "comboBoxSort";
+            comboBoxSort.Size = new System.Drawing.Size(178, 28);
+            comboBoxSort.TabIndex = 15;
+            comboBoxSort.SelectedIndexChanged += comboBoxSort_SelectedIndexChanged;
+            // 
+            // labelTheme
+            // 
+            labelTheme.AutoSize = true;
+            labelTheme.Location = new System.Drawing.Point(680, 25);
+            labelTheme.Name = "labelTheme";
+            labelTheme.Size = new System.Drawing.Size(65, 20);
+            labelTheme.TabIndex = 22;
+            labelTheme.Text = "Тема UI:";
+            // 
+            // comboBoxTheme
+            // 
+            comboBoxTheme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTheme.Location = new System.Drawing.Point(751, 21);
+            comboBoxTheme.Name = "comboBoxTheme";
+            comboBoxTheme.Size = new System.Drawing.Size(178, 28);
+            comboBoxTheme.TabIndex = 16;
+            comboBoxTheme.SelectedIndexChanged += comboBoxTheme_SelectedIndexChanged;
+            // 
+            // chbx_AdminMode
+            // 
+            chbx_AdminMode.AutoSize = true;
+            chbx_AdminMode.Checked = true;
+            chbx_AdminMode.CheckState = System.Windows.Forms.CheckState.Checked;
+            chbx_AdminMode.Location = new System.Drawing.Point(680, 64);
+            chbx_AdminMode.Name = "chbx_AdminMode";
+            chbx_AdminMode.Size = new System.Drawing.Size(135, 24);
+            chbx_AdminMode.TabIndex = 17;
+            chbx_AdminMode.Text = "Режим админа";
+            chbx_AdminMode.UseVisualStyleBackColor = true;
+            chbx_AdminMode.CheckedChanged += chbx_AdminMode_CheckedChanged;
+            // 
+            // labelReport
+            // 
+            labelReport.AutoSize = true;
+            labelReport.Location = new System.Drawing.Point(481, 525);
+            labelReport.Name = "labelReport";
+            labelReport.Size = new System.Drawing.Size(51, 20);
+            labelReport.TabIndex = 21;
+            labelReport.Text = "Отчёт:";
+            // 
+            // comboBoxReportFormat
+            // 
+            comboBoxReportFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxReportFormat.Location = new System.Drawing.Point(591, 521);
+            comboBoxReportFormat.Name = "comboBoxReportFormat";
+            comboBoxReportFormat.Size = new System.Drawing.Size(129, 28);
+            comboBoxReportFormat.TabIndex = 18;
+            // 
+            // comboBoxReportDevice
+            // 
+            comboBoxReportDevice.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxReportDevice.Location = new System.Drawing.Point(729, 521);
+            comboBoxReportDevice.Name = "comboBoxReportDevice";
+            comboBoxReportDevice.Size = new System.Drawing.Size(125, 28);
+            comboBoxReportDevice.TabIndex = 19;
+            // 
+            // btn_Report
+            // 
+            btn_Report.Location = new System.Drawing.Point(862, 520);
+            btn_Report.Name = "btn_Report";
+            btn_Report.Size = new System.Drawing.Size(116, 30);
+            btn_Report.TabIndex = 20;
+            btn_Report.Text = "Сформировать";
+            btn_Report.UseVisualStyleBackColor = true;
+            btn_Report.Click += btn_Report_Click;
+            // 
+            // checkBoxHasDeadline
+            // 
+            checkBoxHasDeadline.AutoSize = true;
+            checkBoxHasDeadline.Location = new System.Drawing.Point(387, 111);
+            checkBoxHasDeadline.Name = "checkBoxHasDeadline";
+            checkBoxHasDeadline.Size = new System.Drawing.Size(120, 24);
+            checkBoxHasDeadline.TabIndex = 100;
+            checkBoxHasDeadline.Text = "Указать срок";
+            checkBoxHasDeadline.UseVisualStyleBackColor = true;
+            checkBoxHasDeadline.CheckedChanged += checkBoxHasDeadline_CheckedChanged;
+            // 
+            // dateTimePickerDeadline
+            // 
+            dateTimePickerDeadline.Enabled = false;
+            dateTimePickerDeadline.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            dateTimePickerDeadline.Location = new System.Drawing.Point(507, 108);
+            dateTimePickerDeadline.Name = "dateTimePickerDeadline";
+            dateTimePickerDeadline.Size = new System.Drawing.Size(130, 27);
+            dateTimePickerDeadline.TabIndex = 101;
+            // 
             // Form1
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1186, 739);
-            this.Controls.Add(this.btn_Report);
-            this.Controls.Add(this.comboBoxReportDevice);
-            this.Controls.Add(this.comboBoxReportFormat);
-            this.Controls.Add(this.labelReport);
-            this.Controls.Add(this.chbx_AdminMode);
-            this.Controls.Add(this.comboBoxTheme);
-            this.Controls.Add(this.labelTheme);
-            this.Controls.Add(this.comboBoxSort);
-            this.Controls.Add(this.labelSort);
-            this.Controls.Add(this.comboBoxTaskType);
-            this.Controls.Add(this.labelTaskType);
-            this.Controls.Add(this.chbx_Notifycation);
-            this.Controls.Add(this.lbl_Status);
-            this.Controls.Add(this.lbl_Stats);
-            this.Controls.Add(this.LB_Log);
-            this.Controls.Add(this.btn_Delete);
-            this.Controls.Add(this.btn_Done);
-            this.Controls.Add(this.labelName);
-            this.Controls.Add(this.textBoxName);
-            this.Controls.Add(this.labelPriority);
-            this.Controls.Add(this.numericPriority);
-            this.Controls.Add(this.buttonAdd);
-            this.Controls.Add(this.labelFilter);
-            this.Controls.Add(this.comboBoxFilter);
-            this.Controls.Add(this.listBoxTasks);
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.Name = "Form1";
-            this.Text = "Менеджер задач — ООП, SOLID и Паттерны (Лекции 2–5)";
-            this.Load += new System.EventHandler(this.Form1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.numericPriority)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(1054, 766);
+            Controls.Add(btn_Report);
+            Controls.Add(comboBoxReportDevice);
+            Controls.Add(comboBoxReportFormat);
+            Controls.Add(labelReport);
+            Controls.Add(chbx_AdminMode);
+            Controls.Add(comboBoxTheme);
+            Controls.Add(labelTheme);
+            Controls.Add(comboBoxSort);
+            Controls.Add(labelSort);
+            Controls.Add(comboBoxTaskType);
+            Controls.Add(labelTaskType);
+            Controls.Add(chbx_Notifycation);
+            Controls.Add(lbl_Status);
+            Controls.Add(lbl_Stats);
+            Controls.Add(LB_Log);
+            Controls.Add(btn_Delete);
+            Controls.Add(btn_Done);
+            Controls.Add(labelName);
+            Controls.Add(textBoxName);
+            Controls.Add(labelPriority);
+            Controls.Add(numericPriority);
+            Controls.Add(buttonAdd);
+            Controls.Add(labelFilter);
+            Controls.Add(comboBoxFilter);
+            Controls.Add(listBoxTasks);
+            Controls.Add(checkBoxHasDeadline);
+            Controls.Add(dateTimePickerDeadline);
+            Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            Text = "Менеджер задач";
+            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)numericPriority).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         private System.Windows.Forms.TextBox textBoxName;
@@ -325,5 +382,7 @@ namespace TaskManager_Example
         private System.Windows.Forms.ComboBox comboBoxReportFormat;
         private System.Windows.Forms.ComboBox comboBoxReportDevice;
         private System.Windows.Forms.Button btn_Report;
+        private System.Windows.Forms.CheckBox checkBoxHasDeadline;
+        private System.Windows.Forms.DateTimePicker dateTimePickerDeadline;
     }
 }

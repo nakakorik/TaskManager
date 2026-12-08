@@ -1,0 +1,11 @@
+# Build results
+bin/
+obj/
+
+# IDE settings
+.idea/
+.vs/
+
+# User-specific files
+*.csproj.user
+*.suo
