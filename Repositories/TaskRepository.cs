@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using TaskManager_new.Models;
 using TaskManager_new.Services;
+using static Microsoft.Data.SqlClient.Internal.SqlClientEventSource;
 
 namespace TaskManager_new.Repositories;
 
@@ -21,6 +22,8 @@ public interface ITaskWriter
     void AddTask(TaskItem task);
 
     bool DeleteTask(int taskId);
+
+    void ToggleTask(int taskId);
 }
 
 public interface ITaskRepository : ITaskReader, ITaskWriter
@@ -59,6 +62,17 @@ public class InMemoryTaskRepository : ITaskRepository
 
         _tasks.Remove(task);
         return true;
+    }
+
+    public void ToggleTask(int taskId)
+    {
+        TaskItem task = _tasks.Find(item => item.Id == taskId);
+
+        if (task == null)
+        {
+            return;
+        }
+        task.ChangeIsDone(!task.IsDone);
     }
 
     public List<TaskItem> GetAllTasks()
@@ -104,6 +118,10 @@ public class ProtectedTaskRepositoryProxy : ITaskRepository
         }
 
         return _repository.DeleteTask(taskId);
+    }
+    public void ToggleTask(int taskId)
+    {
+        _repository.ToggleTask(taskId);
     }
 
     public List<TaskItem> GetAllTasks()

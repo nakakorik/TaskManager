@@ -146,7 +146,8 @@ public class ToggleDoneRequestHandler
             return false;
         }
 
-        task.ChangeIsDone(!task.IsDone);
+
+        _repository.ToggleTask(request.TaskId);
         return true;
     }
 
