@@ -1,5 +1,5 @@
 ﻿namespace TaskManager_new.Models;
-
+//не используются 
 public class TaskMetadata
 {
     public string Category { get; private set; }

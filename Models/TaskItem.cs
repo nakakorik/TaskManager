@@ -10,6 +10,9 @@ public abstract class TaskItem
     private int _priority;
     private bool _isDone;
 
+    public bool isUrgent = false;
+
+
     public static ITaskStatusStyle CurrentStatusStyle { get; set; }
         = new LightStatusStyle();
 
@@ -45,7 +48,7 @@ public abstract class TaskItem
     // Новый срок выполнения для любой задачи
     public DateTime? Deadline { get; private set; }
 
-    public TaskMetadata Metadata { get; private set; }
+
 
     public bool IsOverdue =>
         !IsDone &&
@@ -56,18 +59,18 @@ public abstract class TaskItem
     protected TaskItem()
     {
         _name = string.Empty;
-        Metadata = new TaskMetadata("Общее", string.Empty);
+
     }
     
-    protected TaskItem(string name, int priority)
+    protected TaskItem(string name, int priority, DateTime? deadline)
     {
         Name = name;
         Priority = priority;
-
+        Deadline = deadline;
         IsDone = false;
         CreatedAt = DateTime.Now;
 
-        Metadata = new TaskMetadata("Общее", string.Empty);
+
 
         TotalCreatedCount++;
     }
@@ -90,23 +93,17 @@ public abstract class TaskItem
         Deadline = deadline;
     }
 
-    public void AttachMetadata(TaskMetadata metadata)
-    {
-        Metadata = metadata ??
-                   throw new ArgumentNullException(nameof(metadata));
-    }
+
 
     public void ChangeIsDone(bool isDone)
     {
         IsDone = isDone;
+
     }
 
     public abstract string GetTaskBadge();
 
-    public virtual string GetDisplayDetails()
-    {
-        return $"({Metadata.Category})";
-    }
+
 
     public override string ToString()
     {
@@ -127,34 +124,26 @@ public class SimpleTaskItem : TaskItem
     private SimpleTaskItem() : base()
     {
     }
-    
-    public SimpleTaskItem(string name, int priority)
-        : base(name, priority)
-    {
-    }
 
+
+    public SimpleTaskItem(string name, int priority, DateTime? deadline) 
+    :base(name, priority, deadline)
+    { }
     public override string GetTaskBadge()
     {
-        return "[Обычная]";
+        if (isUrgent)
+        {
+            return "[СРОЧНО]";
+        }
+        else
+        {
+            return "[Обычная]";
+        }
+
     }
 }
 
-public class UrgentTaskItem : TaskItem
-{
-    private UrgentTaskItem() : base()
-    {
-    }
-    
-    public UrgentTaskItem(string name, int priority)
-        : base(name, Math.Max(priority, 4))
-    {
-    }
 
-    public override string GetTaskBadge()
-    {
-        return "[СРОЧНО]";
-    }
-}
 
 public class RecurringTaskItem : TaskItem
 {
@@ -167,9 +156,9 @@ public class RecurringTaskItem : TaskItem
 
     public RecurringTaskItem(
         string name,
-        int priority,
+        int priority, DateTime? deadline,
         int repeatInterval)
-        : base(name, priority)
+        : base(name, priority, deadline)
     {
         RepeatInterval = repeatInterval < 1 ? 1 : repeatInterval;
     }
@@ -179,21 +168,6 @@ public class RecurringTaskItem : TaskItem
         return "[Повтор]";
     }
 
-    public override string GetDisplayDetails()
-    {
-        return $"({Metadata.Category}, {RepeatInterval})";
-    }
+
 }
 
-public class TaskEventArgs : EventArgs
-{
-    public TaskItem Task { get; }
-
-    public string Action { get; }
-
-    public TaskEventArgs(TaskItem task, string action)
-    {
-        Task = task;
-        Action = action;
-    }
-}

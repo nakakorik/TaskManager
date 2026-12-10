@@ -182,14 +182,6 @@ public class DetailedTaskReport : TaskReport
                     ? task.Deadline.Value.ToString("dd.MM.yyyy HH:mm")
                     : "Не установлен"));
 
-            if (task.Metadata != null)
-            {
-                report.AppendLine(
-                    "Категория: " + task.Metadata.Category);
-
-                report.AppendLine(
-                    "Заметка: " + task.Metadata.Note);
-            }
 
             report.AppendLine(
                 "Тип: " + task.GetTaskBadge());

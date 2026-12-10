@@ -91,36 +91,36 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasDiscriminator().HasValue("Urgent");
             });
 
-        modelBuilder.Entity("TaskManager_new.Models.TaskItem", b =>
-            {
-                b.OwnsOne("TaskManager_new.Models.TaskMetadata", "Metadata", b1 =>
-                    {
-                        b1.Property<int>("TaskItemId")
-                            .HasColumnType("int");
+        //modelBuilder.Entity("TaskManager_new.Models.TaskItem", b =>
+        //    {
+        //        b.OwnsOne("TaskManager_new.Models.TaskMetadata", "Metadata", b1 =>
+        //            {
+        //                b1.Property<int>("TaskItemId")
+        //                    .HasColumnType("int");
 
-                        b1.Property<string>("Category")
-                            .IsRequired()
-                            .HasMaxLength(100)
-                            .HasColumnType("nvarchar(100)")
-                            .HasColumnName("Category");
+        //                b1.Property<string>("Category")
+        //                    .IsRequired()
+        //                    .HasMaxLength(100)
+        //                    .HasColumnType("nvarchar(100)")
+        //                    .HasColumnName("Category");
 
-                        b1.Property<string>("Note")
-                            .IsRequired()
-                            .HasMaxLength(2000)
-                            .HasColumnType("nvarchar(2000)")
-                            .HasColumnName("Note");
+        //                b1.Property<string>("Note")
+        //                    .IsRequired()
+        //                    .HasMaxLength(2000)
+        //                    .HasColumnType("nvarchar(2000)")
+        //                    .HasColumnName("Note");
 
-                        b1.HasKey("TaskItemId");
+        //                b1.HasKey("TaskItemId");
 
-                        b1.ToTable("Tasks");
+        //                b1.ToTable("Tasks");
 
-                        b1.WithOwner()
-                            .HasForeignKey("TaskItemId");
-                    });
+        //                b1.WithOwner()
+        //                    .HasForeignKey("TaskItemId");
+        //            });
 
-                b.Navigation("Metadata")
-                    .IsRequired();
-            });
+        //        b.Navigation("Metadata")
+        //            .IsRequired();
+        //    });
 #pragma warning restore 612, 618
     }
 }

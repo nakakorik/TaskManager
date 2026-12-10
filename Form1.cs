@@ -21,8 +21,7 @@ public partial class Form1 : Form
     private readonly TaskViewProcessor _viewProcessor;
     private readonly TaskStatisticsCalculator _statsCalculator;
 
-    private readonly TaskDirector _taskDirector;
-    private readonly DetailedTaskBuilder _taskBuilder;
+
 
 
     public Form1()
@@ -42,11 +41,8 @@ public partial class Form1 : Form
         _repository =
             new ProtectedTaskRepositoryProxy(realRepository);
 
-        // Adapter + Logger
-        LegacyAuditSystem legacyAudit =
-            new LegacyAuditSystem();
-
-        _logger = new AuditLoggerAdapter(legacyAudit);
+        // Logger
+        _logger = new AuditSystem();
 
         // Основной сервис задач
         _taskService = new TaskService(_repository, _logger);
@@ -57,9 +53,7 @@ public partial class Form1 : Form
         // Статистика
         _statsCalculator = new TaskStatisticsCalculator();
 
-        // Builder + Director
-        _taskBuilder = new DetailedTaskBuilder();
-        _taskDirector = new TaskDirector();
+
 
         // Observer
         _taskService.TaskChanged += TaskService_TaskChanged;
@@ -233,7 +227,7 @@ public partial class Form1 : Form
     // ============================
     // Добавление задачи
     // ============================
-
+    
     private void buttonAdd_Click(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(textBoxName.Text))
@@ -251,32 +245,45 @@ public partial class Form1 : Form
             ? dateTimePickerDeadline.Value
             : (DateTime?)null;
 
-        string taskType;
-
+       
+        TaskItem task;
         switch (comboBoxTaskType.SelectedIndex)
         {
             case 1:
-                taskType = "Срочная";
-                break;
+               
+                int UrgentPriority = Math.Max((int)numericPriority.Value, 4);
+                DateTime? actualDeadline = deadline ?? DateTime.Now.AddHours(24);
+                task = new SimpleTaskItem(
+                textBoxName.Text,
+                UrgentPriority,
+                actualDeadline
+                );
+                task.isUrgent = true;
 
+
+                break;
             case 2:
-                taskType = "Повторяющаяся";
+               
+                task = new RecurringTaskItem(
+                textBoxName.Text,
+                (int)numericPriority.Value,
+                deadline,
+                1
+                );
                 break;
 
             default:
-                taskType = "Обычная";
+
+                
+                task = new SimpleTaskItem(
+                textBoxName.Text,
+                (int)numericPriority.Value,
+                deadline
+                );
                 break;
         }
 
-        TaskItem task = _taskDirector.ConstructTask(
-            _taskBuilder,
-            textBoxName.Text,
-            (int)numericPriority.Value,
-            deadline,
-            "Общее",
-            string.Empty,
-            taskType,
-            1);
+
 
         _taskService.AddTask(task);
 
@@ -307,7 +314,7 @@ public partial class Form1 : Form
         }
 
         _taskService.ToggleDone(task.Id);
-
+        
         ApplyFilter();
     }
 
@@ -370,8 +377,8 @@ public partial class Form1 : Form
     {
         string message =
             e.Action +
-            ": #" + e.Task.Id +
-            " " + e.Task.GetTaskBadge() +
+            ": " 
+             + e.Task.GetTaskBadge() +
             " «" + e.Task.Name + "»" +
             " (Приоритет: " + e.Task.Priority + ")";
 

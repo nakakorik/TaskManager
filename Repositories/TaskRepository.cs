@@ -136,7 +136,7 @@ public class ProtectedTaskRepositoryProxy : ITaskRepository
 }
 
 // ============================
-// Adapter: логирование
+// логирование
 // ============================
 
 public interface ILogger
@@ -144,14 +144,14 @@ public interface ILogger
     void Log(string message);
 }
 
-// Условная старая система аудита.
-// Сохраняет записи в собственной коллекции.
-public class LegacyAuditSystem
+// система аудита.
+
+public class AuditSystem : ILogger
 {
     private readonly List<string> _records =
         new List<string>();
 
-    public void WriteAudit(string message)
+    public void Log(string message)
     {
         string record =
             DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
@@ -164,26 +164,5 @@ public class LegacyAuditSystem
     public List<string> GetRecords()
     {
         return new List<string>(_records);
-    }
-}
-
-public class AuditLoggerAdapter : ILogger
-{
-    private readonly LegacyAuditSystem _legacySystem;
-
-    public AuditLoggerAdapter(
-        LegacyAuditSystem legacySystem)
-    {
-        if (legacySystem == null)
-        {
-            throw new ArgumentNullException("legacySystem");
-        }
-
-        _legacySystem = legacySystem;
-    }
-
-    public void Log(string message)
-    {
-        _legacySystem.WriteAudit(message);
     }
 }
