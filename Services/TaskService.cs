@@ -87,15 +87,14 @@ public class TaskService
         }
 
 
+        string action = task.IsDone
+            ? "Возвращена в работу"
+            : "Выполнена";
+
         _repository.ToggleTask(taskId);
 
-       string action = !task.IsDone
-                ? "Выполнена"
-                : "Возвращена в работу";
-
-       Log(action + ": " + task.Name);
-       _notifier.Notify(task, action);
-        
+        Log(action + ": " + task.Name);
+        _notifier.Notify(task, action);
 
         return true;
     }
