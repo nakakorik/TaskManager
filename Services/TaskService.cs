@@ -89,7 +89,7 @@ public class TaskService
 
         _repository.ToggleTask(taskId);
 
-       string action = task.IsDone
+       string action = !task.IsDone
                 ? "Выполнена"
                 : "Возвращена в работу";
 

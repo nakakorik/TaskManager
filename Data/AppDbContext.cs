@@ -48,7 +48,8 @@ public class AppDbContext : DbContext
                 .HasValue<SimpleTaskItem>("Simple")
                 //.HasValue<UrgentTaskItem>("Urgent")
                 .HasValue<RecurringTaskItem>("Recurring");
-
+            entity.Property(task => task.isUrgent)
+                    .IsRequired();
             // Category и Note будут колонками таблицы Tasks
             //entity.OwnsOne(task => task.Metadata, metadata =>
             //{

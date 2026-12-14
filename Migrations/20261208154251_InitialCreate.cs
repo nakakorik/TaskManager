@@ -25,7 +25,9 @@ public partial class _20261208154251_InitialCreate : Migration
                 //Category = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 //Note = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
                 TaskType = table.Column<string>(type: "nvarchar(13)", maxLength: 13, nullable: false),
-                RepeatInterval = table.Column<int>(type: "int", nullable: true)
+                RepeatInterval = table.Column<int>(type: "int", nullable: true),
+                isUrgent = table.Column<bool>(type: "bit", nullable: false)
+
             },
             constraints: table =>
             {

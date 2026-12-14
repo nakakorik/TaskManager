@@ -57,6 +57,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(13)
                     .HasColumnType("nvarchar(13)");
 
+                b.Property<bool>("isUrgent")
+                    .IsRequired()
+                    .HasColumnType("bit");
+
                 b.HasKey("Id");
 
                 b.ToTable("Tasks");
@@ -84,12 +88,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasDiscriminator().HasValue("Simple");
             });
 
-        modelBuilder.Entity("TaskManager_new.Models.UrgentTaskItem", b =>
-            {
-                b.HasBaseType("TaskManager_new.Models.TaskItem");
+        //modelBuilder.Entity("TaskManager_new.Models.UrgentTaskItem", b =>
+        //    {
+        //        b.HasBaseType("TaskManager_new.Models.TaskItem");
 
-                b.HasDiscriminator().HasValue("Urgent");
-            });
+        //        b.HasDiscriminator().HasValue("Urgent");
+        //    });
 
         //modelBuilder.Entity("TaskManager_new.Models.TaskItem", b =>
         //    {
