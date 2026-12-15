@@ -41,8 +41,7 @@ public class EfTaskRepository : ITaskRepository
 
     public bool DeleteTask(int taskId)
     {
-        TaskItem task = _context.Tasks.Find(taskId);
-
+        TaskItem? task = _context.Tasks.Find(taskId);
         if (task == null)
             return false;
 

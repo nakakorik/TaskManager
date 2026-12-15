@@ -53,8 +53,7 @@ public class InMemoryTaskRepository : ITaskRepository
 
     public bool DeleteTask(int taskId)
     {
-        TaskItem task = _tasks.Find(item => item.Id == taskId);
-
+        TaskItem? task = _tasks.Find(item => item.Id == taskId);
         if (task == null)
         {
             return false;

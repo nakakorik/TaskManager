@@ -299,7 +299,7 @@ public partial class Form1 : Form
 
     private void btn_Done_Click(object sender, EventArgs e)
     {
-        TaskItem task =
+        TaskItem? task =
             listBoxTasks.SelectedItem as TaskItem;
 
         if (task == null)
@@ -324,7 +324,7 @@ public partial class Form1 : Form
 
     private void btn_Delete_Click(object sender, EventArgs e)
     {
-        TaskItem task =
+        TaskItem? task =
             listBoxTasks.SelectedItem as TaskItem;
 
         if (task == null)
@@ -358,7 +358,7 @@ public partial class Form1 : Form
     // ============================
 
     private void TaskService_TaskChanged(
-        object sender,
+        object? sender,
         TaskChangedEventArgs e)
     {
         if (chbx_Notifycation.Checked)
@@ -372,7 +372,7 @@ public partial class Form1 : Form
     }
 
     private void LogTask(
-        object sender,
+        object? sender,
         TaskChangedEventArgs e)
     {
         string message =
@@ -388,7 +388,7 @@ public partial class Form1 : Form
     }
 
     private void LogStatus(
-        object sender,
+        object? sender,
         TaskChangedEventArgs e)
     {
         lbl_Status.Text =

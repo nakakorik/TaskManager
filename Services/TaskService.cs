@@ -22,18 +22,11 @@ public class TaskChangedEventArgs : EventArgs
 
 public class TaskEventNotifier
 {
-    public event EventHandler<TaskChangedEventArgs> TaskChanged;
+    public event EventHandler<TaskChangedEventArgs>? TaskChanged;
 
     public void Notify(TaskItem task, string action)
     {
-        EventHandler<TaskChangedEventArgs> handler = TaskChanged;
-
-        if (handler != null)
-        {
-            handler(
-                this,
-                new TaskChangedEventArgs(task, action));
-        }
+        TaskChanged?.Invoke(this, new TaskChangedEventArgs(task, action));
     }
 }
 
@@ -46,7 +39,7 @@ public class TaskService
     private readonly ITaskRepository _repository;
     private readonly ILogger _logger;
     private readonly TaskEventNotifier _notifier;
-    public event EventHandler<TaskChangedEventArgs> TaskChanged;
+    public event EventHandler<TaskChangedEventArgs>? TaskChanged;
 
     public TaskService(
         ITaskRepository repository,
@@ -98,7 +91,7 @@ public class TaskService
 
     public bool DeleteTask(int taskId)
     {
-        TaskItem task = FindTask(taskId);
+        TaskItem? task = FindTask(taskId);
 
         if (task == null)
         {
@@ -123,7 +116,7 @@ public class TaskService
         return _repository.GetAllTasks();
     }
 
-    private TaskItem FindTask(int taskId)
+    private TaskItem? FindTask(int taskId)
     {
         foreach (TaskItem task in _repository.GetAllTasks())
         {
@@ -145,15 +138,9 @@ public class TaskService
     }
 
     private void OnTaskChanged(
-        object sender,
+        object? sender,
         TaskChangedEventArgs e)
     {
-        EventHandler<TaskChangedEventArgs> handler =
-            TaskChanged;
-
-        if (handler != null)
-        {
-            handler(this, e);
-        }
+        TaskChanged?.Invoke(this, e);
     }
 }
