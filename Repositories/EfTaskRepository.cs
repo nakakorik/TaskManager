@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+
 using TaskManager_new.Data;
 using TaskManager_new.Models;
 using TaskManager_new.Services;
@@ -9,16 +10,20 @@ public class EfTaskRepository : ITaskRepository
 {
     private readonly AppDbContext _context;
 
+    public TaskItem? GetById(int taskId)
+    {
+        return _context.Tasks.Find(taskId);
+    }
+
     public EfTaskRepository(AppDbContext context)
     {
-        _context = context ??
-                   throw new ArgumentNullException(nameof(context));
+        ArgumentNullException.ThrowIfNull(context);
+        _context = context;
     }
 
     public void AddTask(TaskItem task)
     {
-        if (task == null)
-            throw new ArgumentNullException(nameof(task));
+        ArgumentNullException.ThrowIfNull(task);
 
         _context.Tasks.Add(task);
         _context.SaveChanges();

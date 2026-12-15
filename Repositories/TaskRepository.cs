@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
+
 using TaskManager_new.Models;
 using TaskManager_new.Services;
-using static Microsoft.Data.SqlClient.Internal.SqlClientEventSource;
 
 namespace TaskManager_new.Repositories;
 
@@ -12,6 +13,7 @@ namespace TaskManager_new.Repositories;
 
 public interface ITaskReader
 {
+    TaskItem? GetById(int taskId);
     List<TaskItem> GetAllTasks();
 
     ITaskIterator<TaskItem> CreateIterator();
@@ -38,7 +40,13 @@ public class InMemoryTaskRepository : ITaskRepository
 {
     private readonly List<TaskItem> _tasks =
         new List<TaskItem>();
+
     private int _nextId = 1;
+
+    public TaskItem? GetById(int taskId)
+    {
+        return _tasks.Find(item => item.Id == taskId);
+    }
 
     public void AddTask(TaskItem task)
     {
@@ -95,13 +103,15 @@ public class ProtectedTaskRepositoryProxy : ITaskRepository
 {
     private readonly ITaskRepository _repository;
 
+    public TaskItem? GetById(int taskId)
+    {
+        return _repository.GetById(taskId);
+    }
+
     public ProtectedTaskRepositoryProxy(
         ITaskRepository repository)
     {
-        if (repository == null)
-        {
-            throw new ArgumentNullException("repository");
-        }
+        ArgumentNullException.ThrowIfNull(repository);
 
         _repository = repository;
     }
@@ -120,6 +130,7 @@ public class ProtectedTaskRepositoryProxy : ITaskRepository
 
         return _repository.DeleteTask(taskId);
     }
+
     public TaskItem? ToggleTask(int taskId)
     {
         return _repository.ToggleTask(taskId);
@@ -155,9 +166,7 @@ public class AuditSystem : ILogger
     public void Log(string message)
     {
         string record =
-            DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
-            + " | "
-            + message;
+            $"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)} | {message}";
 
         _records.Add(record);
     }

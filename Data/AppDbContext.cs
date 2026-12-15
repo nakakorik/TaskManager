@@ -42,6 +42,9 @@ public class AppDbContext : DbContext
 
             entity.Property(task => task.Deadline)
                 .IsRequired(false);
+            entity.Property(task => task.IsUrgent)
+                .HasColumnName("IsUrgent")
+                .IsRequired();
 
             // Хранение наследников в одной таблице
             entity.HasDiscriminator<string>("TaskType")

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -36,11 +37,7 @@ public class LogListReportDevice : IReportDevice
 
     public LogListReportDevice(ListBox logList)
     {
-        if (logList == null)
-        {
-            throw new ArgumentNullException("logList");
-        }
-
+        ArgumentNullException.ThrowIfNull(logList);
         _logList = logList;
     }
 
@@ -71,11 +68,7 @@ public abstract class TaskReport
 
     protected TaskReport(IReportDevice device)
     {
-        if (device == null)
-        {
-            throw new ArgumentNullException("device");
-        }
-
+        ArgumentNullException.ThrowIfNull(device);
         Device = device;
     }
 
@@ -100,13 +93,9 @@ public class ShortTaskReport : TaskReport
     {
     }
 
-    public override string GenerateReport(
-        IEnumerable<TaskItem> tasks)
+    public override string GenerateReport(IEnumerable<TaskItem> tasks)
     {
-        if (tasks == null)
-        {
-            throw new ArgumentNullException("tasks");
-        }
+        ArgumentNullException.ThrowIfNull(tasks);
 
         List<TaskItem> taskList = tasks.ToList();
 
@@ -118,17 +107,14 @@ public class ShortTaskReport : TaskReport
 
         report.AppendLine("КРАТКИЙ ОТЧЁТ");
         report.AppendLine("--------------------");
-        report.AppendLine("Всего задач: " + total);
-        report.AppendLine("Выполнено: " + completed);
-        report.AppendLine("Не выполнено: " + pending);
+        report.AppendLine($"Всего задач: {total}");
+        report.AppendLine($"Выполнено: {completed}");
+        report.AppendLine($"Не выполнено: {pending}");
 
         if (total > 0)
         {
-            double percentage =
-                (double)completed / total * 100;
-
-            report.AppendLine(
-                "Выполнено: " + percentage.ToString("F1") + "%");
+            double percentage = (double)completed / total * 100;
+            report.AppendLine($"Выполнено: {percentage:F1}%");
         }
 
         return report.ToString();
@@ -146,13 +132,9 @@ public class DetailedTaskReport : TaskReport
     {
     }
 
-    public override string GenerateReport(
-        IEnumerable<TaskItem> tasks)
+    public override string GenerateReport(IEnumerable<TaskItem> tasks)
     {
-        if (tasks == null)
-        {
-            throw new ArgumentNullException("tasks");
-        }
+        ArgumentNullException.ThrowIfNull(tasks);
 
         List<TaskItem> taskList = tasks.ToList();
 
@@ -160,32 +142,24 @@ public class DetailedTaskReport : TaskReport
 
         report.AppendLine("ПОДРОБНЫЙ ОТЧЁТ");
         report.AppendLine("====================");
-        report.AppendLine("Всего задач: " + taskList.Count);
+        report.AppendLine($"Всего задач: {taskList.Count}");
         report.AppendLine();
 
         foreach (TaskItem task in taskList)
         {
-            report.AppendLine("Задача: " + task.Name);
-            report.AppendLine("ID: " + task.Id);
-            report.AppendLine(
-                "Статус: " +
-                (task.IsDone ? "Выполнена" : "Не выполнена"));
-            report.AppendLine("Приоритет: " + task.Priority);
+            string statusText = task.IsDone ? "Выполнена" : "Не выполнена";
 
-            report.AppendLine(
-                "Дата создания: " +
-                task.CreatedAt.ToString("dd.MM.yyyy HH:mm"));
+            string deadlineText = task.Deadline.HasValue
+                ? task.Deadline.Value.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture)
+                : "Не установлен";
 
-            report.AppendLine(
-                "Срок: " +
-                (task.Deadline.HasValue
-                    ? task.Deadline.Value.ToString("dd.MM.yyyy HH:mm")
-                    : "Не установлен"));
-
-
-            report.AppendLine(
-                "Тип: " + task.GetTaskBadge());
-
+            report.AppendLine($"Задача: {task.Name}");
+            report.AppendLine($"ID: {task.Id}");
+            report.AppendLine($"Статус: {statusText}");
+            report.AppendLine($"Приоритет: {task.Priority}");
+            report.AppendLine($"Дата создания: {task.CreatedAt.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture)}");
+            report.AppendLine($"Срок: {deadlineText}");
+            report.AppendLine($"Тип: {task.GetTaskBadge()}");
             report.AppendLine("--------------------");
         }
 

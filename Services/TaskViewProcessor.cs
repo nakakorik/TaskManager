@@ -137,17 +137,13 @@ namespace TaskManager_new.Services;
 
         public void SetFilterStrategy(ITaskFilterStrategy strategy)
         {
-            if (strategy == null)
-                throw new ArgumentNullException("strategy");
-
+            ArgumentNullException.ThrowIfNull(strategy);
             _filterStrategy = strategy;
         }
 
         public void SetSortStrategy(ITaskSortStrategy strategy)
         {
-            if (strategy == null)
-                throw new ArgumentNullException("strategy");
-
+            ArgumentNullException.ThrowIfNull(strategy);
             _sortStrategy = strategy;
         }
 

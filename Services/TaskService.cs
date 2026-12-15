@@ -45,29 +45,22 @@ public class TaskService
         ITaskRepository repository,
         ILogger logger)
     {
-        if (repository == null)
-        {
-            throw new ArgumentNullException("repository");
-        }
+        ArgumentNullException.ThrowIfNull(repository);
+        ArgumentNullException.ThrowIfNull(logger);
 
         _repository = repository;
         _logger = logger;
         _notifier = new TaskEventNotifier();
 
         _notifier.TaskChanged += OnTaskChanged;
-
     }
 
     public void AddTask(TaskItem task)
     {
-
         _repository.AddTask(task);
-       
-        
-         Log("Добавлена задача: " + task.Name);
-         _notifier.Notify(task, "Добавлена");
-        
 
+        Log($"Добавлена задача: {task.Name}");
+        _notifier.Notify(task, "Добавлена");
     }
 
     public bool ToggleDone(int taskId)
@@ -83,7 +76,7 @@ public class TaskService
             ? "Выполнена"
             : "Возвращена в работу";
 
-        Log(action + ": " + updated.Name);
+        Log($"{action}: {updated.Name}");
         _notifier.Notify(updated, action);
 
         return true;
@@ -91,7 +84,7 @@ public class TaskService
 
     public bool DeleteTask(int taskId)
     {
-        TaskItem? task = FindTask(taskId);
+        TaskItem? task = _repository.GetById(taskId);
 
         if (task == null)
         {
@@ -103,7 +96,7 @@ public class TaskService
 
         if (success)
         {
-            Log("Удалена задача: " + task.Name);
+            Log($"Удалена задача: {task.Name}");
             _notifier.Notify(task, "Удалена");
         }
 
@@ -111,30 +104,14 @@ public class TaskService
         return success;
     }
 
-    public System.Collections.Generic.List<TaskItem> GetAllTasks()
+    public List<TaskItem> GetAllTasks()
     {
         return _repository.GetAllTasks();
     }
 
-    private TaskItem? FindTask(int taskId)
-    {
-        foreach (TaskItem task in _repository.GetAllTasks())
-        {
-            if (task.Id == taskId)
-            {
-                return task;
-            }
-        }
-
-        return null;
-    }
-
     private void Log(string message)
     {
-        if (_logger != null)
-        {
-            _logger.Log(message);
-        }
+        _logger.Log(message);
     }
 
     private void OnTaskChanged(

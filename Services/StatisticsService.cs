@@ -28,10 +28,7 @@ public class TaskStatisticsCalculator
 
     public void Calculate(IEnumerable<TaskItem> tasks)
     {
-        if (tasks == null)
-        {
-            throw new ArgumentNullException("tasks");
-        }
+        ArgumentNullException.ThrowIfNull(tasks);
 
         List<TaskItem> taskList = tasks.ToList();
 
@@ -43,20 +40,17 @@ public class TaskStatisticsCalculator
 
         HighPriorityCount = taskList.Count(task => task.Priority >= 4);
 
-        OverdueCount = taskList.Count(task => !task.IsDone
-                                              && task.Deadline.HasValue
-                                              && task.Deadline.Value < DateTime.Now);
+        OverdueCount = taskList.Count(task => task.IsOverdue);
     }
 
     public string GetSummary()
     {
         return
-            "Всего задач: " + TotalCount + Environment.NewLine +
-            "Выполнено: " + CompletedCount + Environment.NewLine +
-            "Осталось: " + PendingCount + Environment.NewLine +
-            "Высокий приоритет: " + HighPriorityCount + Environment.NewLine +
-            "Просрочено: " + OverdueCount + Environment.NewLine +
-            "Процент выполнения: " +
-            CompletionPercentage.ToString("F1") + "%";
+            $"Всего задач: {TotalCount}{Environment.NewLine}" +
+            $"Выполнено: {CompletedCount}{Environment.NewLine}" +
+            $"Осталось: {PendingCount}{Environment.NewLine}" +
+            $"Высокий приоритет: {HighPriorityCount}{Environment.NewLine}" +
+            $"Просрочено: {OverdueCount}{Environment.NewLine}" +
+            $"Процент выполнения: {CompletionPercentage:F1}%";
     }
 }

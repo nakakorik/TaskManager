@@ -12,8 +12,8 @@ using TaskManager_new.Data;
 namespace TaskManager_new.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261215143908_InitialCreate")]
-partial class _20261215143908_InitialCreate
+[Migration("20261215160331_InitialCreate")]
+partial class _20261215160331_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -42,6 +42,10 @@ partial class _20261215143908_InitialCreate
                 b.Property<bool>("IsDone")
                     .HasColumnType("bit");
 
+                b.Property<bool>("IsUrgent")
+                    .HasColumnType("bit")
+                    .HasColumnName("IsUrgent");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(200)
@@ -54,9 +58,6 @@ partial class _20261215143908_InitialCreate
                     .IsRequired()
                     .HasMaxLength(13)
                     .HasColumnType("nvarchar(13)");
-
-                b.Property<bool>("isUrgent")
-                    .HasColumnType("bit");
 
                 b.HasKey("Id");
 

@@ -350,7 +350,6 @@ namespace TaskManager_new
             Controls.Add(dateTimePickerDeadline);
             Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             Text = "Менеджер задач";
-            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)numericPriority).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -13,15 +13,12 @@ namespace TaskManager_new;
 
 public partial class Form1 : Form
 {
-    private readonly ITaskRepository _repository;
     private readonly ILogger _logger;
     private readonly AppDbContext _dbContext;
 
     private readonly TaskService _taskService;
     private readonly TaskViewProcessor _viewProcessor;
     private readonly TaskStatisticsCalculator _statsCalculator;
-
-
 
 
     public Form1()
@@ -35,24 +32,20 @@ public partial class Form1 : Form
 
         _dbContext = new AppDbContext(options);
 
-        ITaskRepository realRepository =
-            new EfTaskRepository(_dbContext);
-
-        _repository =
-            new ProtectedTaskRepositoryProxy(realRepository);
+        ITaskRepository repository =
+            new ProtectedTaskRepositoryProxy(new EfTaskRepository(_dbContext));
 
         // Logger
         _logger = new AuditSystem();
 
         // Основной сервис задач
-        _taskService = new TaskService(_repository, _logger);
+        _taskService = new TaskService(repository, _logger);
 
         // Strategy + Iterator
         _viewProcessor = new TaskViewProcessor();
 
         // Статистика
         _statsCalculator = new TaskStatisticsCalculator();
-
 
 
         // Observer
@@ -65,8 +58,7 @@ public partial class Form1 : Form
         AppConfig.Instance.IsAdminMode =
             chbx_AdminMode.Checked;
 
-        UpdateStatistics();
-        ApplyFilter();
+        RefreshTasks();
     }
 
     // ============================
@@ -185,26 +177,13 @@ public partial class Form1 : Form
         }
     }
 
-    private void ApplyFilter()
+    private void ApplyFilter(List<TaskItem> tasks)
     {
-        if (_viewProcessor == null ||
-            _repository == null)
-        {
-            return;
-        }
-
-        _viewProcessor.SetFilterStrategy(
-            GetSelectedFilterStrategy());
-
-        _viewProcessor.SetSortStrategy(
-            GetSelectedSortStrategy());
-
-        List<TaskItem> visibleTasks =
-            _viewProcessor.Process(_repository.GetAllTasks());
+        _viewProcessor.SetFilterStrategy(GetSelectedFilterStrategy());
+        _viewProcessor.SetSortStrategy(GetSelectedSortStrategy());
 
         listBoxTasks.Items.Clear();
-
-        foreach (TaskItem task in visibleTasks)
+        foreach (TaskItem task in _viewProcessor.Process(tasks))
         {
             listBoxTasks.Items.Add(task);
         }
@@ -214,20 +193,20 @@ public partial class Form1 : Form
         object sender,
         EventArgs e)
     {
-        ApplyFilter();
+        ApplyFilter(_taskService.GetAllTasks());
     }
 
     private void comboBoxSort_SelectedIndexChanged(
         object sender,
         EventArgs e)
     {
-        ApplyFilter();
+        ApplyFilter(_taskService.GetAllTasks());
     }
 
     // ============================
     // Добавление задачи
     // ============================
-    
+
     private void buttonAdd_Click(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(textBoxName.Text))
@@ -245,52 +224,49 @@ public partial class Form1 : Form
             ? dateTimePickerDeadline.Value
             : (DateTime?)null;
 
-       
+
         TaskItem task;
         switch (comboBoxTaskType.SelectedIndex)
         {
             case 1:
-               
+
                 int UrgentPriority = Math.Max((int)numericPriority.Value, 4);
                 DateTime? actualDeadline = deadline ?? DateTime.Now.AddHours(24);
                 task = new SimpleTaskItem(
-                textBoxName.Text,
-                UrgentPriority,
-                actualDeadline
+                    textBoxName.Text,
+                    UrgentPriority,
+                    actualDeadline
                 );
                 task.IsUrgent = true;
 
 
                 break;
             case 2:
-               
+
                 task = new RecurringTaskItem(
-                textBoxName.Text,
-                (int)numericPriority.Value,
-                deadline,
-                1
+                    textBoxName.Text,
+                    (int)numericPriority.Value,
+                    deadline,
+                    1
                 );
                 break;
 
             default:
 
-                
+
                 task = new SimpleTaskItem(
-                textBoxName.Text,
-                (int)numericPriority.Value,
-                deadline
+                    textBoxName.Text,
+                    (int)numericPriority.Value,
+                    deadline
                 );
                 break;
         }
-
 
 
         _taskService.AddTask(task);
 
         textBoxName.Clear();
         checkBoxHasDeadline.Checked = false;
-
-        ApplyFilter();
     }
 
     // ============================
@@ -314,8 +290,6 @@ public partial class Form1 : Form
         }
 
         _taskService.ToggleDone(task.Id);
-        
-        ApplyFilter();
     }
 
     // ============================
@@ -349,8 +323,6 @@ public partial class Form1 : Form
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Stop);
         }
-
-        ApplyFilter();
     }
 
     // ============================
@@ -367,8 +339,7 @@ public partial class Form1 : Form
             LogStatus(sender, e);
         }
 
-        UpdateStatistics();
-        ApplyFilter();
+        RefreshTasks();
     }
 
     private void LogTask(
@@ -377,12 +348,10 @@ public partial class Form1 : Form
     {
         string message =
             e.Action +
-            ": " 
-             + e.Task.GetTaskBadge() +
+            ": "
+            + e.Task.GetTaskBadge() +
             " «" + e.Task.Name + "»" +
             " (Приоритет: " + e.Task.Priority + ")";
-
-        _logger.Log(message);
 
         LB_Log.Items.Add(message);
     }
@@ -402,13 +371,14 @@ public partial class Form1 : Form
     // Статистика
     // ============================
 
-    private void UpdateStatistics()
+    private void RefreshTasks()
     {
-        _statsCalculator.Calculate(
-            _repository.GetAllTasks());
+        List<TaskItem> tasks = _taskService.GetAllTasks(); // один запрос на обновление
 
-        lbl_Stats.Text =
-            _statsCalculator.GetSummary();
+        _statsCalculator.Calculate(tasks);
+        lbl_Stats.Text = _statsCalculator.GetSummary();
+
+        ApplyFilter(tasks);
     }
 
     // ============================
@@ -429,7 +399,7 @@ public partial class Form1 : Form
         ForeColor = palette.ForegroundColor;
 
         ApplyThemeToControls(this, palette);
-        ApplyFilter();
+        ApplyFilter(_taskService.GetAllTasks());
     }
 
     private void ApplyThemeToControls(
@@ -509,36 +479,19 @@ public partial class Form1 : Form
                 ? (TaskReport)new ShortTaskReport(device)
                 : new DetailedTaskReport(device);
 
-        report.ShowReport(_repository.GetAllTasks());
+        report.ShowReport(_taskService.GetAllTasks());
     }
 
     private void chbx_Notifycation_CheckedChanged(object sender, EventArgs e)
     {
-        lbl_Status.Text =
-            chbx_Notifycation.Checked
-                ? "Уведомления включены"
-                : "Уведомления выключены";
-
-        if (_taskService == null)
-            return;
-
-        _taskService.TaskChanged -= TaskService_TaskChanged;
-
-        if (chbx_Notifycation.Checked)
-        {
-            _taskService.TaskChanged += TaskService_TaskChanged;
-        }
+        lbl_Status.Text = chbx_Notifycation.Checked
+            ? "Уведомления включены"
+            : "Уведомления выключены";
     }
 
     // ============================
     // Загрузка формы
     // ============================
-
-    private void Form1_Load(object sender, EventArgs e)
-    {
-        UpdateStatistics();
-        ApplyFilter();
-    }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
