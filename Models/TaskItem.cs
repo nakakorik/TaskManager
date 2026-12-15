@@ -10,7 +10,7 @@ public abstract class TaskItem
     private int _priority;
     private bool _isDone;
 
-    public bool isUrgent = false;
+    public bool IsUrgent { get; set; }
 
 
     public static ITaskStatusStyle CurrentStatusStyle { get; set; }
@@ -131,7 +131,7 @@ public class SimpleTaskItem : TaskItem
     { }
     public override string GetTaskBadge()
     {
-        if (isUrgent)
+        if (IsUrgent)
         {
             return "[СРОЧНО]";
         }

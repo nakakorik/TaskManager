@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace TaskManager_new.Migrations;
 
 /// <inheritdoc />
-public partial class _20261208154251_InitialCreate : Migration
+public partial class _20261215143908_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -22,12 +22,9 @@ public partial class _20261208154251_InitialCreate : Migration
                 IsDone = table.Column<bool>(type: "bit", nullable: false),
                 CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                 Deadline = table.Column<DateTime>(type: "datetime2", nullable: true),
-                //Category = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                //Note = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
                 TaskType = table.Column<string>(type: "nvarchar(13)", maxLength: 13, nullable: false),
-                RepeatInterval = table.Column<int>(type: "int", nullable: true),
-                isUrgent = table.Column<bool>(type: "bit", nullable: false)
-
+                isUrgent = table.Column<bool>(type: "bit", nullable: false),
+                RepeatInterval = table.Column<int>(type: "int", nullable: true)
             },
             constraints: table =>
             {

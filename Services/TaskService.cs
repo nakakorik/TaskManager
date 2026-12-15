@@ -79,22 +79,19 @@ public class TaskService
 
     public bool ToggleDone(int taskId)
     {
-        TaskItem task = FindTask(taskId);
+        TaskItem? updated = _repository.ToggleTask(taskId);
 
-        if (task == null)
+        if (updated == null)
         {
             return false;
         }
 
+        string action = updated.IsDone
+            ? "Выполнена"
+            : "Возвращена в работу";
 
-        string action = task.IsDone
-            ? "Возвращена в работу"
-            : "Выполнена";
-
-        _repository.ToggleTask(taskId);
-
-        Log(action + ": " + task.Name);
-        _notifier.Notify(task, action);
+        Log(action + ": " + updated.Name);
+        _notifier.Notify(updated, action);
 
         return true;
     }

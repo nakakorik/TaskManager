@@ -16,13 +16,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208154251_InitialCreate";
+    public override string LastMigrationId => "20261215143908_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -58,7 +58,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(13)");
 
                 b.Property<bool>("isUrgent")
-                    .IsRequired()
                     .HasColumnType("bit");
 
                 b.HasKey("Id");
@@ -87,44 +86,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasDiscriminator().HasValue("Simple");
             });
-
-        //modelBuilder.Entity("TaskManager_new.Models.UrgentTaskItem", b =>
-        //    {
-        //        b.HasBaseType("TaskManager_new.Models.TaskItem");
-
-        //        b.HasDiscriminator().HasValue("Urgent");
-        //    });
-
-        //modelBuilder.Entity("TaskManager_new.Models.TaskItem", b =>
-        //    {
-        //        b.OwnsOne("TaskManager_new.Models.TaskMetadata", "Metadata", b1 =>
-        //            {
-        //                b1.Property<int>("TaskItemId")
-        //                    .HasColumnType("int");
-
-        //                b1.Property<string>("Category")
-        //                    .IsRequired()
-        //                    .HasMaxLength(100)
-        //                    .HasColumnType("nvarchar(100)")
-        //                    .HasColumnName("Category");
-
-        //                b1.Property<string>("Note")
-        //                    .IsRequired()
-        //                    .HasMaxLength(2000)
-        //                    .HasColumnType("nvarchar(2000)")
-        //                    .HasColumnName("Note");
-
-        //                b1.HasKey("TaskItemId");
-
-        //                b1.ToTable("Tasks");
-
-        //                b1.WithOwner()
-        //                    .HasForeignKey("TaskItemId");
-        //            });
-
-        //        b.Navigation("Metadata")
-        //            .IsRequired();
-        //    });
 #pragma warning restore 612, 618
     }
 }

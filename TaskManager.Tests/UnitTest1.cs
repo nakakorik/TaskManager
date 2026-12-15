@@ -48,7 +48,7 @@ public class TaskItemAndStatisticsTests
     [Test]
     public void SimpleTask_ReturnsUrgentBadgeWhenMarkedUrgent()
     {
-        var task = new SimpleTaskItem("Task", 2, null) { isUrgent = true };
+        var task = new SimpleTaskItem("Task", 2, null) { IsUrgent = true };
 
         Assert.That(task.GetTaskBadge(), Is.EqualTo("[СРОЧНО]"));
     }

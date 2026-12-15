@@ -46,26 +46,8 @@ public class AppDbContext : DbContext
             // Хранение наследников в одной таблице
             entity.HasDiscriminator<string>("TaskType")
                 .HasValue<SimpleTaskItem>("Simple")
-                //.HasValue<UrgentTaskItem>("Urgent")
                 .HasValue<RecurringTaskItem>("Recurring");
-            entity.Property(task => task.isUrgent)
-                    .IsRequired();
-            // Category и Note будут колонками таблицы Tasks
-            //entity.OwnsOne(task => task.Metadata, metadata =>
-            //{
-            //    metadata.Property(item => item.Category)
-            //        .HasColumnName("Category")
-            //        .HasMaxLength(100)
-            //        .IsRequired();
 
-            //    metadata.Property(item => item.Note)
-            //        .HasColumnName("Note")
-            //        .HasMaxLength(2000)
-            //        .IsRequired();
-            //});
-
-            //entity.Navigation(task => task.Metadata)
-            //    .IsRequired();
         });
 
         modelBuilder.Entity<RecurringTaskItem>()

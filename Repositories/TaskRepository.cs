@@ -23,7 +23,7 @@ public interface ITaskWriter
 
     bool DeleteTask(int taskId);
 
-    void ToggleTask(int taskId);
+    TaskItem? ToggleTask(int taskId);
 }
 
 public interface ITaskRepository : ITaskReader, ITaskWriter
@@ -64,15 +64,17 @@ public class InMemoryTaskRepository : ITaskRepository
         return true;
     }
 
-    public void ToggleTask(int taskId)
+    public TaskItem? ToggleTask(int taskId)
     {
-        TaskItem task = _tasks.Find(item => item.Id == taskId);
+        TaskItem? task = _tasks.Find(item => item.Id == taskId);
 
         if (task == null)
         {
-            return;
+            return null;
         }
+
         task.ChangeIsDone(!task.IsDone);
+        return task;
     }
 
     public List<TaskItem> GetAllTasks()
@@ -119,9 +121,9 @@ public class ProtectedTaskRepositoryProxy : ITaskRepository
 
         return _repository.DeleteTask(taskId);
     }
-    public void ToggleTask(int taskId)
+    public TaskItem? ToggleTask(int taskId)
     {
-        _repository.ToggleTask(taskId);
+        return _repository.ToggleTask(taskId);
     }
 
     public List<TaskItem> GetAllTasks()

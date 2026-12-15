@@ -258,7 +258,7 @@ public partial class Form1 : Form
                 UrgentPriority,
                 actualDeadline
                 );
-                task.isUrgent = true;
+                task.IsUrgent = true;
 
 
                 break;
